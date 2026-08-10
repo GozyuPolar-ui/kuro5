@@ -1,0 +1,584 @@
+/* ==========================================================================
+   GLOBAL & PAGE BASE
+   ========================================================================== */
+html, 
+body.about-page {
+  overflow: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+}
+
+.about-page {
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100%;
+}
+
+.about-page .navbar {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.about-page .logo {
+  text-decoration: none;
+  color: #fff;
+}
+
+/* ==========================================================================
+   HERO SECTION (100vh Full Screen Fold)
+   ========================================================================== */
+.about-hero {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+
+.about-hero-visual {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  padding-top: 70px;
+  box-sizing: border-box;
+}
+
+.about-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 0;
+}
+
+.head-parallax {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.about-logo {
+  width: min(1280px, 96vw);
+  height: auto;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 48px rgba(0, 0, 0, 0.45));
+}
+
+.about-intro-block {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px 100px;
+  background: #000;
+}
+
+.about-intro-img {
+  width: min(420px, 70vw);
+  height: auto;
+  display: block;
+  opacity: 0.95;
+}
+
+.about-intro-label {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: 10px;
+  color: rgba(255, 255, 255, 0.88);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   INTRO CONTENT SECTION (Below Fold / Teks 3 Kolom)
+   ========================================================================== */
+.about-intro-content {
+  width: 100%;
+  background: #000;
+  padding: 80px 8vw 100px;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 40px;
+  max-width: 1200px;
+  margin: 0 auto 100px;
+}
+
+.intro-col-title {
+  margin: 0 0 22px;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: #fff;
+  letter-spacing: 0.2px;
+}
+
+.intro-col-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.about-section-label {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+}
+
+.about-section-label-img {
+  display: block;
+  width: min(480px, 70vw);
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   OUR HISTORY / TIMELINE (FIXED STRUCTURE)
+   ========================================================================== */
+.our-history {
+  position: relative;
+  background: #000;
+  padding: 40px 0 120px;
+  overflow: hidden; /* Masking area terluar */
+}
+
+.history-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.timeline {
+  position: relative;
+  width: 100%;
+  height: 42vw;
+  min-height: 520px;
+  overflow: visible; /* Mencegah thumbnail/card terpotong secara vertikal */
+  margin-top: 4vw;
+}
+
+/* Mask gradien di bawah z-index thumbnail */
+.timeline-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    to right,
+    #000 0%,
+    transparent 10%,
+    transparent 90%,
+    #000 100%
+  );
+}
+
+.line-cont {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  will-change: transform;
+  z-index: 2;
+}
+
+.line-cont:active,
+.line-cont.is-dragging {
+  cursor: grabbing;
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: #959595;
+  pointer-events: none;
+}
+
+.time-box-cont {
+  display: flex;
+  align-items: center;
+  gap: 0 1.25vw;
+  padding: 0 45vw 0 5vw;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Kotak Tahun --- */
+.time-box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 24.7vw;
+  min-width: 240px;
+  height: 3.18vw;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1 !important;
+}
+
+.time-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #838283;
+  transform: skew(-33.6deg);
+  background: #070506;
+  box-sizing: border-box;
+  transition: background 0.4s ease, border-color 0.4s ease;
+  z-index: 0;
+}
+
+.time-box.center-active::before,
+.time-box.on::before {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+.time-box strong {
+  position: relative;
+  z-index: 1;
+  font-size: 1.875vw;
+  line-height: 1.875vw;
+  letter-spacing: 2px;
+  background: linear-gradient(146deg, #a8a8a8, #b9b9b9 40%, #fafafa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: opacity 0.3s ease;
+}
+
+.time-box[data-time="waiting"] {
+  width: fit-content;
+  padding: 0 2vw;
+}
+
+.time-box[data-time="waiting"] strong {
+  -webkit-text-fill-color: #ccc;
+  background: none;
+  font-size: 1.2vw;
+}
+
+/* --- Event Atas & Bawah --- */
+.top-event,
+.bt-event {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  z-index: 2;
+  transition: opacity 0.3s ease;
+}
+
+.top-event { bottom: calc(50% + 20px); }
+.bt-event  { top: calc(50% + 20px); }
+
+.sub-line {
+  width: 0.1vw;
+  min-width: 1px;
+  height: 2.8vw;
+  min-height: 20px;
+  background: #838283;
+  margin: 0 auto;
+  transform: skew(-33.6deg) scaleY(1) !important;
+  transition: transform 0.5s ease;
+}
+
+.top-event .sub-line { transform-origin: 50% 100%; }
+.bt-event .sub-line  { transform-origin: 50% 0; }
+
+/* --- Thumbnail Kecil (Journey Items) --- */
+.info {
+  position: relative;
+  cursor: pointer;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.top-event .info { bottom: 2.8vw; }
+.bt-event .info  { top: 2.8vw; }
+
+.journey-thumb {
+  display: block;
+  width: 92px;
+  height: 68px;
+  object-fit: cover;
+  margin: 0 auto 6px;
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.info span {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0.85vw;
+  min-font-size: 12px;
+  color: #a9a9a9;
+  line-height: 1.3;
+  transition: color 0.25s ease;
+}
+
+.info:hover .journey-thumb {
+  transform: scale(1.05);
+  filter: drop-shadow(0 6px 16px rgba(255, 255, 255, 0.2));
+}
+
+.info:hover span {
+  color: #fff;
+}
+
+/* Asset Mapping untuk Thumbnail */
+.info[data-card="1"] { background-image: url("../assets/images/journey1.png"); }
+.info[data-card="2"] { background-image: url("../assets/images/journey2.png"); }
+.info[data-card="3"] { background-image: url("../assets/images/journey3.png"); }
+.info[data-card="4"] { background-image: url("../assets/images/journey4.png"); }
+.info[data-card="5"] { background-image: url("../assets/images/journey5.png"); }
+
+/* --- CARD DETAIL BESAR --- */
+.info-active {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 42vw;
+  height: 30vw;
+  min-width: 320px;
+  min-height: 240px;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.info-active .info-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 0%;
+  overflow: hidden;
+  transition: height 0.5s ease;
+}
+
+/* Frame Asset */
+.info-active .info-bg::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 42vw;
+  height: 30vw;
+  background: url("../assets/images/carddetail.png") center / 100% auto no-repeat;
+}
+
+/* Art Besar Inner */
+.info-active .info-target {
+  position: absolute;
+  top: 0;
+  left: 2%;
+  width: 96%;
+  height: 82%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* Asset Mapping untuk Card Detail */
+.info-active[data-card="1"] .info-target { background-image: url("../assets/images/carddetail1.png"); }
+.info-active[data-card="2"] .info-target { background-image: url("../assets/images/carddetail2.png"); }
+.info-active[data-card="3"] .info-target { background-image: url("../assets/images/carddetail3.png"); }
+.info-active[data-card="4"] .info-target { background-image: url("../assets/images/carddetail4.png"); }
+.info-active[data-card="5"] .info-target { background-image: url("../assets/images/carddetail5.png"); }
+
+/* Caption / Year Bar */
+.info-active .info-title {
+  position: absolute;
+  left: 8%;
+  bottom: 6%;
+  width: 55%;
+  min-height: 3.5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: url("../assets/images/yearbar.png") center / 100% 100% no-repeat;
+  opacity: 0;
+  transform: translateY(12%);
+  transition: all 0.5s ease;
+  font-size: 0.9vw;
+  color: #111;
+  text-align: center;
+  padding: 0.4vw 0.6vw;
+}
+
+.info-active .info-title p {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.info-active .info-title span {
+  font-size: 0.75vw;
+  opacity: 0.7;
+}
+
+/* State Card Aktif / Hover */
+.info-active.show,
+.time-box:hover .info-active,
+.time-box.active .info-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.info-active.show .info-bg,
+.time-box:hover .info-bg,
+.time-box.active .info-bg {
+  height: 100%;
+}
+
+.info-active.show .info-target,
+.time-box:hover .info-target,
+.time-box.active .info-target {
+  opacity: 1;
+}
+
+.info-active.show .info-title,
+.time-box:hover .info-title,
+.time-box.active .info-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Redupkan Thumb saat Card Besar Tampil */
+.time-box:hover .top-event,
+.time-box:hover .bt-event,
+.time-box.active .top-event,
+.time-box.active .bt-event {
+  opacity: 0.2;
+}
+
+/* --- Tombol Navigasi Prev / Next --- */
+.timeline-btn-group {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 3vw;
+  z-index: 6;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.prev-btn,
+.next-btn {
+  width: 4.5vw;
+  min-width: 42px;
+  height: 2.3vw;
+  min-height: 42px;
+  cursor: pointer;
+  pointer-events: auto;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.4);
+  position: relative;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.prev-btn:hover,
+.next-btn:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.prev-btn::before,
+.next-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+}
+
+.prev-btn::before {
+  transform: translate(-35%, -50%) rotate(135deg);
+}
+
+.next-btn::before {
+  transform: translate(-65%, -50%) rotate(-45deg);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-bottom: 80px;
+  }
+
+  .timeline {
+    height: 450px;
+  }
+
+  .info-active {
+    width: 80vw;
+    height: 60vw;
+  }
+
+  .time-box strong {
+    font-size: 16px;
+  }
+
+  .info span {
+    font-size: 11px;
+  }
+
+  .info-active .info-title {
+    font-size: 12px;
+  }
+
+  .info-active .info-title span {
+    font-size: 10px;
+  }
+}
